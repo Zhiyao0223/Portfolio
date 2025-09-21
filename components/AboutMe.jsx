@@ -32,13 +32,13 @@ const AboutMe = () => {
               Proficient in <strong className="about-me-strong">Flutter, PHP, C#, Python</strong> and more,
               I excel in both frontend and backend technologies. My expertise in
               creating seamless user experiences is showcased through my work
-              with Flutter and languages like PHP and Java.
+              built through these languages.
             </p>
             <br />
 
             {/* Game Development */}
             <p className="about-me">
-              Additionally, I have explored game development using{" "}
+              Additionally, I explored game development using{" "}
               <strong className="about-me-strong">Unity and Godot Engine </strong> which further
               diversifying my skill set. My journey reflects a commitment to
               mastering the multifaceted landscape of artificial intelligence

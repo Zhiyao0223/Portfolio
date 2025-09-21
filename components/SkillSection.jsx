@@ -2,7 +2,7 @@ import Image from "next/image";
 
 const skills = [
   { name: "C", icon: "c-icon.png", type: "Backend" },
-  { name: "C#", icon: "c-sharp-icon.png", type: "Frontend/Backend" },
+  { name: "C#", icon: "c-sharp-icon.png", type: "Backend" },
   { name: "C++", icon: "cpp-icon.png", type: "Backend" },
   { name: "Flutter", icon: "flutter-icon.png", type: "Mobile" },
   { name: "HTML", icon: "html-icon.png", type: "Frontend" },
@@ -33,8 +33,7 @@ const typeOrder = [
   "Frontend",
   "Backend",
   "Mobile",
-  "Data Science",
-  "Frontend/Backend",
+  "Data Science"
 ];
 
 const SkillSection = () => {

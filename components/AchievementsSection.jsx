@@ -11,7 +11,7 @@ const achievementsList = [
   },
   {
     metric: "Years of Experience",
-    value: "2+",
+    value: "1+",
   },
   {
     metric: "Hackathons",

@@ -5,7 +5,7 @@ import dynamic from "next/dynamic";
 import Image from "next/image";
 import TypewriterComponent from "./TypeWritter";
 
-const resumeLink = "https://drive.google.com/file/d/1VF_or0IMFTePHYmafbvwRURyx01p4Pgr/view?usp=sharing";
+const resumeLink = "https://drive.google.com/file/d/1Ad3Ez1qQDjWc8Lh4t5RW0de1xvay4COI/view?usp=sharing";
 
 const jobTitle = [
   "Fullstack Developer",
