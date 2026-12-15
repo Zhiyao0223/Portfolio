@@ -1,6 +1,13 @@
 import Image from "next/image";
 
-const skills = [
+type SkillCategory = "Frontend" | "Backend" | "Mobile" | "Data Science";
+type Skill = {
+  name: string;
+  icon: string;
+  type: SkillCategory;
+};
+
+const skills: Skill[] = [
   { name: "C", icon: "c-icon.png", type: "Backend" },
   { name: "C#", icon: "c-sharp-icon.png", type: "Backend" },
   { name: "C++", icon: "cpp-icon.png", type: "Backend" },
@@ -21,23 +28,21 @@ const skills = [
   { name: "TypeScript", icon: "typescript-icon.png", type: "Frontend" },
 ];
 
-const groupByType = (skills) => {
-  return skills.reduce((acc, skill) => {
-    acc[skill.type] = acc[skill.type] || [];
-    acc[skill.type].push(skill);
-    return acc;
-  }, {});
-};
-
-const typeOrder = [
+const typeOrder: SkillCategory[] = [
   "Frontend",
   "Backend",
   "Mobile",
-  "Data Science"
+  "Data Science",
 ];
 
 const SkillSection = () => {
-  const grouped = groupByType(skills);
+  const grouped = skills.reduce<Partial<Record<SkillCategory, Skill[]>>>(
+    (result, skill) => {
+      (result[skill.type] ??= []).push(skill);
+      return result;
+    },
+    {},
+  );
   const sectionTypes = typeOrder.slice(0, 4);
 
   return (
@@ -48,7 +53,7 @@ const SkillSection = () => {
           <div key={type}>
             <div className="text-xl font-semibold mb-4">{type}</div>
             <div className="grid grid-cols-2 gap-4">
-              {(grouped[type] || []).map((skill) => (
+              {(grouped[type] ?? []).map((skill) => (
                 <div
                   key={skill.name}
                   className="flex items-center space-x-3 bg-gray-700 p-3 rounded"

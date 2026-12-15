@@ -1,7 +1,11 @@
 import Image from "next/image";
 import CustomCarousel from "./ImageCarousell/Carousell";
 
-const ImageSlider = ({ images }) => {
+type ImageSliderProps = {
+  images: string[];
+};
+
+const ImageSlider = ({ images }: ImageSliderProps) => {
   return (
     <CustomCarousel loop>
       {images.map((src, i) => {

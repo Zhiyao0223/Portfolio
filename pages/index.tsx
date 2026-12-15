@@ -6,8 +6,6 @@ import EmailSection from "../components/EmailSection";
 import Footer from "../components/Footer";
 import AchievementsSection from "../components/AchievementsSection";
 import { Analytics } from "@vercel/analytics/react";
-import AwardSection from "@/components/AwardSection";
-import ExperienceSection from "@/components/ExperienceSection";
 import SkillSection from "@/components/SkillSection";
 
 //Server: not found error handler
@@ -16,7 +14,6 @@ const HeroSection = dynamic(() => import("../components/HeroSection"), {
 });
 
 export default function Home() {
-  // Back to Top Button State
   const [showButton, setShowButton] = React.useState(false);
 
   React.useEffect(() => {

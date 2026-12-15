@@ -1,7 +1,11 @@
 // components/Typewriter.js
 import Typewriter from "typewriter-effect";
 
-const TypewriterComponent = ({ stringArr }) => {
+type TypewriterComponentProps = {
+  stringArr: string[];
+};
+
+const TypewriterComponent = ({ stringArr }: TypewriterComponentProps) => {
     const colors = ["#FF77FF", "#0E7BFF", "#893BFF", "#FF6242"]; // Example colors
 
     return (

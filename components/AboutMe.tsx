@@ -1,7 +1,5 @@
-import React from "react";
 import Image from "next/image"; // Import the Image component from the appropriate library
 
-// About Me Section
 const AboutMe = () => {
   return (
     <section className="text-white grid" id="aboutMe">

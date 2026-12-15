@@ -1,9 +1,15 @@
 import React from "react";
-import { CodeBracketIcon, EyeIcon } from "@heroicons/react/24/outline";
+import { CodeBracketIcon } from "@heroicons/react/24/outline";
 import Link from "next/link";
-//write project card first then only go Projects write the data inside []
-// put parameters inside the function
-const ProjectCard = ({ imgUrl, title, description, gitUrl }) => {
+
+type ProjectCardProps = {
+  imgUrl: string;
+  title: string;
+  description: string;
+  gitUrl: string;
+};
+
+const ProjectCard = ({ imgUrl, title, description, gitUrl }: ProjectCardProps) => {
   return (
     <div>
       <div
