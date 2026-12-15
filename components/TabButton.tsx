@@ -1,7 +1,12 @@
-import React from "react";
+import type { MouseEventHandler, ReactNode } from "react";
 
-//1c
-const TabButton = ({ active, selectTab, children }) => {
+type TabButtonProps = {
+  active: boolean;
+  selectTab: MouseEventHandler<HTMLButtonElement>;
+  children: ReactNode;
+};
+
+const TabButton = ({ active, selectTab, children }: TabButtonProps) => {
     const buttonClass = active
         ? "text-gray-100 border-b border-purple-500"
         : "text-gray-400";

@@ -1,5 +1,3 @@
-import React from "react";
-
 const achievementsList = [
   {
     metric: "Awards",
@@ -23,7 +21,6 @@ const achievementsList = [
   },
 ];
 
-// Achievements Section
 const AchievementsSection = () => {
   return (
     <div className="border-[#33353F] border rounded-md py-8 px-16 flex flex-row items-center justify-between">

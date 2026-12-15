@@ -7,7 +7,7 @@ import TypewriterComponent from "./TypeWritter";
 
 const resumeLink = "https://drive.google.com/file/d/1Ad3Ez1qQDjWc8Lh4t5RW0de1xvay4COI/view?usp=sharing";
 
-const jobTitle = [
+const jobTitle: string[] = [
   "Fullstack Developer",
   "Software Engineer",
   "Mobile Developer",

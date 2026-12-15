@@ -1,5 +1,4 @@
-import React from "react";
-import { Accordion, AccordionItem, Avatar } from "@nextui-org/react";
+import Image from "next/image";
 import ImageSlider from "./ImageSlider";
 
 // Project list
@@ -89,33 +88,30 @@ const Projects = () => {
         </p>
       </>
       <div className="w-full">
-        <Accordion>
+        <div className="space-y-4">
           {projectData.map((project) => (
-            <AccordionItem
+            <details
               key={project.id}
-              aria-label={project.title}
-              title={project.title}
-              classNames={{
-                base: "mb-4",
-                title:
-                  "text-lg font-semibold text-white text-opacity-90 text-start pl-4",
-                subtitle: "text-white text-opacity-70 pl-4",
-                indicator: "bg-primary place-items-end",
-                content: "text-white text-opacity-70 pl-4",
-              }}
-              indicator={<></>}
-              subtitle={project.description}
-              startContent={
-                <Avatar
-                  isBordered
-                  color="primary"
-                  radius="lg"
-                  src={project.image[0]}
-                />
-              }
+              className="rounded-lg border border-white/10"
             >
-              <div className="my-4">
-                {/* Source code attach giturl */}
+              <summary className="flex cursor-pointer list-none items-center gap-4 p-4">
+                <Image
+                  src={project.image[0]}
+                  alt=""
+                  width={40}
+                  height={40}
+                  className="rounded-lg"
+                />
+                <span>
+                  <span className="block text-lg font-semibold text-white/90">
+                    {project.title}
+                  </span>
+                  <span className="block text-sm text-white/70">
+                    {project.description}
+                  </span>
+                </span>
+              </summary>
+              <div className="px-4 pb-4 text-white/70">
                 <div className="mb-4">
                   Source code:{" "}
                   <a
@@ -129,9 +125,9 @@ const Projects = () => {
                 </div>
                 <ImageSlider images={project.image} />
               </div>
-            </AccordionItem>
+            </details>
           ))}
-        </Accordion>
+        </div>
       </div>
     </div>
   );

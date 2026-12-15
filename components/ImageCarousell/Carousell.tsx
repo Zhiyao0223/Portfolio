@@ -1,9 +1,18 @@
-import React, { useEffect, useState } from "react";
-import useEmblaCarousel, { EmblaOptionsType } from "embla-carousel-react";
+import {
+  Children,
+  useEffect,
+  useState,
+  type PropsWithChildren,
+} from "react";
+import useEmblaCarousel from "embla-carousel-react";
 import CarouselControls from "./CarouselControls";
 import Dots from "./Dots";
 
-const CustomCarousel = ({ children, ...options }) => {
+type CustomCarouselProps = PropsWithChildren<
+  NonNullable<Parameters<typeof useEmblaCarousel>[0]>
+>;
+
+const CustomCarousel = ({ children, ...options }: CustomCarouselProps) => {
   const [emblaRef, emblaApi] = useEmblaCarousel(options);
 
   // Need to selectedIndex to allow this component to re-render in react.
@@ -13,7 +22,7 @@ const CustomCarousel = ({ children, ...options }) => {
   useEffect(() => {
     function selectHandler() {
       const index = emblaApi?.selectedScrollSnap();
-      setSelectedIndex(index || 0);
+      setSelectedIndex(index ?? 0);
     }
 
     emblaApi?.on("select", selectHandler);
@@ -23,7 +32,7 @@ const CustomCarousel = ({ children, ...options }) => {
     };
   }, [emblaApi]);
 
-  const length = React.Children.count(children);
+  const length = Children.count(children);
   const canScrollNext = !!emblaApi?.canScrollNext();
   const canScrollPrev = !!emblaApi?.canScrollPrev();
 
